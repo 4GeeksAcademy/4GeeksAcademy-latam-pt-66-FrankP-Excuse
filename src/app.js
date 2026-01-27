@@ -1,31 +1,22 @@
 import "bootstrap";
 import "./style.css";
 
-import "./assets/img/rigo-baby.jpg";
-import "./assets/img/4geeks.ico";
+// 1. Datos (Fuera de la función para que sea más limpio)
+const quien = ['El perro', 'Mi abuela', 'Un alien', 'El cartero', 'Un dinosaurio con corbata'];
+const accion = ['se comió', 'orinó', 'aplastó', 'rompió', 'teletransportó'];
+const que = ['mi tarea', 'mi teléfono', 'el coche', 'mi dignidad'];
+const cuando = ['antes de la clase', 'mientras dormía', 'durante el almuerzo', 'mientras rezaba'];
 
-window.onload = function() {
-  // 1. Listas de palabras
-  let quien = ['El perro', 'Mi abuela', 'Un alien', 'El cartero', 'Un dinosaurio con corbata'];
-  let accion = ['se comió', 'orinó', 'aplastó', 'rompió', 'teletransportó'];
-  let que = ['mi tarea', 'mi teléfono', 'el coche', 'mi dignidad'];
-  let cuando = ['antes de la clase', 'mientras dormía', 'durante el almuerzo', 'mientras rezaba'];
+// 2. Lógica reutilizable
+const obtenerAleatorio = (lista) => lista[Math.floor(Math.random() * lista.length)];
 
-  // 2. Tu función de ayuda para el azar
-  function obtenerIndiceAleatorio(lista) {
-    return Math.floor(Math.random() * lista.length);
+window.onload = () => {
+  // 3. Generación limpia
+  const excusaGenerada = `${obtenerAleatorio(quien)} ${obtenerAleatorio(accion)} ${obtenerAleatorio(que)} ${obtenerAleatorio(cuando)}`;
+
+  // 4. Inyección en el HTML
+  const elementoExcusa = document.getElementById("excuse");
+  if (elementoExcusa) {
+    elementoExcusa.innerHTML = excusaGenerada;
   }
-
-  // 3. Generamos la excusa usando la función para cada arreglo
-  // Usamos "Template Literals" (comillas ` `) para que sea más fácil de leer
-  let excusaGenerada = `
-    ${quien[obtenerIndiceAleatorio(quien)]} 
-    ${accion[obtenerIndiceAleatorio(accion)]} 
-    ${que[obtenerIndiceAleatorio(que)]} 
-    ${cuando[obtenerIndiceAleatorio(cuando)]}
-  `;
-
-  // 4. Conectamos con el HTML
-  // Buscamos el ID "excuse" y le asignamos el texto
-  document.querySelector("#excuse").innerHTML = excusaGenerada;
 };
